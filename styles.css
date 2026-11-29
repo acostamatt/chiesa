@@ -1175,6 +1175,8 @@ dialog.access-dialog::backdrop { background: rgba(31,33,34,.62); }
     letter-spacing: .06em;
     line-height: 1.3;
   }
+  .map-card__body { padding: 16px; }
+  .contact-chip { padding: 12px; gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
