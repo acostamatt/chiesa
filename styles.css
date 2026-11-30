@@ -666,15 +666,30 @@ dialog.access-dialog :focus-visible,
 /* ---------- About / timeline ---------- */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.02fr .98fr;
+  grid-template-columns: 1fr;
   align-items: start;
-  gap: clamp(36px, 5vw, 72px);
 }
 .about-media {
   position: relative;
+  max-width: 640px;
+  margin-bottom: clamp(36px, 5vw, 52px);
   border: var(--border-w);
   box-shadow: var(--shadow-red);
   background: #2A2D2E;
+}
+.about-head h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: .95;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+.about-head p {
+  margin-top: 16px;
+  font-size: 16px;
+  color: rgba(255,255,255,.78);
+  max-width: 50ch;
 }
 .about-media:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 var(--red); }
 .about-media:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--red); }
@@ -1097,13 +1112,85 @@ dialog.access-dialog::backdrop { background: rgba(31,33,34,.62); }
 }
 
 /* ---------- Responsive ---------- */
+@media (min-width: 960px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head stats"
+      "media media"
+      "timeline timeline";
+    column-gap: clamp(32px, 4vw, 56px);
+    row-gap: clamp(36px, 4vw, 48px);
+    align-items: end;
+  }
+  .about-head {
+    grid-area: head;
+  }
+  .about-head p {
+    max-width: 58ch;
+  }
+  .about-stats {
+    grid-area: stats;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.8vw, 24px);
+    align-items: start;
+    margin-top: 0;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255,255,255,.22);
+  }
+  .about-media {
+    grid-area: media;
+    max-width: none;
+    width: 100%;
+    margin-bottom: 0;
+  }
+  .about-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 501;
+    object-fit: cover;
+    object-position: center;
+  }
+  .timeline {
+    grid-area: timeline;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 4px;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255,255,255,.24);
+  }
+  .timeline__item {
+    padding-top: 30px;
+    padding-bottom: 0;
+  }
+  .timeline__item::before {
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  .timeline__desc {
+    max-width: none;
+  }
+}
+
 @media (min-width: 1024px) {
   .hero-frame img {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: 65% center;
   }
-  .about-media,
   .map-card {
     position: sticky;
     top: 96px;
@@ -1141,8 +1228,7 @@ dialog.access-dialog::backdrop { background: rgba(31,33,34,.62); }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-copy { max-width: 100%; }
   .hero-media { max-width: 620px; }
-  .about-grid, .news-grid, .contact-grid { grid-template-columns: 1fr; }
-  .about-media { max-width: 640px; }
+  .news-grid, .contact-grid { grid-template-columns: 1fr; }
   .brand-card--wide .brand-card__body { flex-direction: column; align-items: flex-start; }
   .brand-card--wide .brand-card__action { align-self: stretch; align-items: flex-start; }
   .brand-card--wide .brand-card__action .btn { width: 100%; }
