@@ -209,7 +209,7 @@
             </div>
           </article>
 
-          <article class="pillar">
+          <article class="pillar pillar--catalogs">
             <div class="pillar__media">
               <span class="pillar__num">03</span>
               <img src="./img/min_marcas.jpg" alt="Marcas exclusivas distribuidas por Chiesa Herramientas" width="350" height="234" loading="lazy" decoding="async" />
@@ -220,6 +220,20 @@
                 Facsa, Silipro Max y Pumpkin: catálogos propios y stock permanente
                 para completar la oferta del canal ferretero.
               </p>
+              <div class="pillar__catalogs" aria-label="Descarga directa de catálogos">
+                <a class="pillar__pdf" href="./catalogos/CATALOGO_FACSA_2022.pdf" target="_blank" rel="noopener noreferrer">
+                  <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                  </svg>
+                  <span>FACSA y Silipro (PDF)</span>
+                </a>
+                <a class="pillar__pdf" href="./catalogos/CATALOGO_PUMPKIN_2022.pdf" target="_blank" rel="noopener noreferrer">
+                  <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                  </svg>
+                  <span>Pumpkin (PDF)</span>
+                </a>
+              </div>
               <a class="btn--link" href="#marcas">
                 Ver marcas
                 <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
@@ -244,7 +258,7 @@
               comercial listo para el mostrador y el canal mayorista.
             </p>
           </div>
-          <a class="btn btn--dark" href="#contacto">
+          <a class="btn btn--dark" href="#contacto" data-request-pricelist>
             Solicitar lista de precios
             <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -272,12 +286,14 @@
                 </ul>
               </div>
               <div class="brand-card__action">
-                <button class="btn btn--red" type="button" data-open-catalog="facsa-silipro">
+                <a class="btn btn--red" href="./catalogos/CATALOGO_FACSA_2022.pdf" target="_blank" rel="noopener noreferrer">
                   Catálogo FACSA y Silipro
                   <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                   </svg>
-                </button>
+                  <span class="visually-hidden">(PDF, 8,4 MB — abre en una pestaña nueva)</span>
+                </a>
+                <span class="brand-card__meta" aria-hidden="true">PDF · 8,4 MB</span>
               </div>
             </div>
           </article>
@@ -300,12 +316,14 @@
                 </ul>
               </div>
               <div class="brand-card__action">
-                <button class="btn btn--blue" type="button" data-open-catalog="facsa-silipro">
+                <a class="btn btn--blue" href="./catalogos/CATALOGO_FACSA_2022.pdf" target="_blank" rel="noopener noreferrer">
                   Catálogo FACSA y Silipro
                   <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                   </svg>
-                </button>
+                  <span class="visually-hidden">(PDF, 8,4 MB — abre en una pestaña nueva)</span>
+                </a>
+                <span class="brand-card__meta" aria-hidden="true">PDF · 8,4 MB</span>
               </div>
             </div>
           </article>
@@ -328,12 +346,14 @@
                 </ul>
               </div>
               <div class="brand-card__action">
-                <button class="btn btn--dark" type="button" data-open-catalog="pumpkin">
+                <a class="btn btn--dark" href="./catalogos/CATALOGO_PUMPKIN_2022.pdf" target="_blank" rel="noopener noreferrer">
                   Catálogo Pumpkin
                   <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                   </svg>
-                </button>
+                  <span class="visually-hidden">(PDF, 21,4 MB — abre en una pestaña nueva)</span>
+                </a>
+                <span class="brand-card__meta" aria-hidden="true">PDF · 21,4 MB</span>
               </div>
             </div>
           </article>
@@ -592,10 +612,10 @@
         <div class="footer-col">
           <h4>Catálogos</h4>
           <ul>
-            <li><a href="#marcas">Facsa</a></li>
-            <li><a href="#marcas">Silipro Max</a></li>
-            <li><a href="#marcas">Pumpkin</a></li>
-            <li><a href="#contacto">Lista de precios</a></li>
+            <li><a href="./catalogos/CATALOGO_FACSA_2022.pdf" target="_blank" rel="noopener noreferrer">Facsa</a></li>
+            <li><a href="./catalogos/CATALOGO_FACSA_2022.pdf" target="_blank" rel="noopener noreferrer">Silipro Max</a></li>
+            <li><a href="./catalogos/CATALOGO_PUMPKIN_2022.pdf" target="_blank" rel="noopener noreferrer">Pumpkin</a></li>
+            <li><a href="#contacto" data-request-pricelist>Lista de precios</a></li>
           </ul>
         </div>
 
@@ -678,30 +698,6 @@
       <p class="dialog-foot">
         ¿Todavía no tenés cuenta registrada? <a href="#contacto" data-close-access style="text-decoration: underline; text-underline-offset: 3px;">Póngase en contacto con nosotros</a>.
       </p>
-    </div>
-  </dialog>
-
-  <!-- ============ MODAL CATÁLOGO ============ -->
-  <dialog class="access-dialog catalog-dialog" id="catalog-dialog" aria-labelledby="catalog-title">
-    <div class="dialog-head">
-      <h2 id="catalog-title">Catálogo</h2>
-      <button class="dialog-close" type="button" data-close-catalog aria-label="Cerrar catálogo">
-        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
-    </div>
-    <div class="dialog-body">
-      <div class="catalog-brand" id="catalog-brand"></div>
-      <p class="catalog-desc" id="catalog-desc"></p>
-      <ul class="brand-tags" id="catalog-tags"></ul>
-      <button class="btn btn--red btn--block" type="button" data-request-catalog style="margin-top: 22px;">
-        Solicitar lista mayorista
-        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </button>
-      <p class="dialog-foot">El PDF del catálogo se envía por correo al confirmar la solicitud.</p>
     </div>
   </dialog>
 

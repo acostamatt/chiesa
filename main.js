@@ -160,63 +160,16 @@
     });
   }
 
-  /* ---------- Catálogos ---------- */
-  var CATALOGS = {
-    "facsa-silipro": {
-      title: "Catálogo FACSA y Silipro",
-      desc: "Catálogo oficial de las marcas exclusivas FACSA y Silipro Max: herramientas profesionales de alto rendimiento, junto a selladores, siliconas y adhesivos de uso intensivo para el taller y la obra, con stock permanente y reposición programada para el canal mayorista.",
-      tags: ["Facsa", "Silipro Max", "Línea profesional", "Selladores y siliconas", "Stock permanente"]
-    },
-    pumpkin: {
-      title: "Catálogo Pumpkin",
-      desc: "Catálogo de la marca Pumpkin: herramientas de uso general para el hogar y el taller, con una propuesta accesible y de alta rotación para ampliar la venta minorista.",
-      tags: ["Pumpkin", "Uso general", "Hogar y taller", "Alta rotación"]
-    }
-  };
-
-  var catalogDialog = document.getElementById("catalog-dialog");
-  var catalogTitle = document.getElementById("catalog-title");
-  var catalogBrand = document.getElementById("catalog-brand");
-  var catalogDesc = document.getElementById("catalog-desc");
-  var catalogTags = document.getElementById("catalog-tags");
-  var currentCatalog = null;
-  var catalogModal = createDialogController(catalogDialog, ".dialog-close");
-
-  if (catalogModal && catalogTitle && catalogBrand && catalogDesc && catalogTags) {
-    document.querySelectorAll("[data-open-catalog]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        currentCatalog = CATALOGS[btn.getAttribute("data-open-catalog")];
-        if (!currentCatalog) return;
-        catalogTitle.textContent = currentCatalog.title;
-        catalogBrand.textContent = currentCatalog.title;
-        catalogDesc.textContent = currentCatalog.desc;
-        catalogTags.innerHTML = "";
-        currentCatalog.tags.forEach(function (tag) {
-          var li = document.createElement("li");
-          li.textContent = tag;
-          catalogTags.appendChild(li);
-        });
-        catalogModal.open(btn);
-      });
-    });
-
-    document.querySelectorAll("[data-close-catalog]").forEach(function (btn) {
-      btn.addEventListener("click", function () { catalogModal.close(); });
-    });
-  }
-
-  var requestBtn = document.querySelector("[data-request-catalog]");
-  if (requestBtn && catalogModal) {
-    requestBtn.addEventListener("click", function () {
-      var catalog = currentCatalog;
-      catalogModal.skipRestore();
-      catalogModal.close();
-
+  /* ---------- Solicitud de lista de precios mayorista ---------- */
+  document.querySelectorAll("[data-request-pricelist]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
       var contactSection = document.getElementById("contacto");
       if (!contactSection) return;
+      event.preventDefault();
+
       var textarea = document.getElementById("consulta");
-      if (textarea && catalog) {
-        var note = "Solicito el " + catalog.title + " (lista mayorista).";
+      var note = "Solicito la lista de precios mayorista.";
+      if (textarea && textarea.value.indexOf(note) === -1) {
         textarea.value = textarea.value.trim()
           ? textarea.value.replace(/\s+$/, "") + "\n" + note
           : note;
@@ -229,7 +182,7 @@
       var firstField = document.getElementById("empresa") || textarea;
       if (firstField) firstField.focus({ preventScroll: true });
     });
-  }
+  });
 
   /* ---------- Validación inline ---------- */
   var REQUIRED_MESSAGES = {

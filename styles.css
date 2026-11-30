@@ -535,6 +535,32 @@ dialog.access-dialog :focus-visible,
   text-transform: uppercase;
 }
 .pillar p { margin-top: 10px; font-size: 14.5px; color: var(--muted); flex: 1; }
+.pillar--catalogs p { flex: 0; }
+.pillar__catalogs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  flex: 1;
+}
+.pillar__pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--gray-line);
+  background: var(--gray);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.pillar__pdf svg { --od-icon-size: 14px; color: var(--blue); }
+.pillar__pdf:hover { border-color: var(--ink); background: var(--white); color: var(--blue); }
 .pillar .btn--link { margin-top: 18px; color: var(--red); }
 .pillar .btn--link:hover { color: var(--red-deep); }
 
@@ -587,6 +613,7 @@ dialog.access-dialog :focus-visible,
   gap: 32px;
 }
 .brand-card__text { max-width: 62ch; }
+.brand-card:not(.brand-card--wide) .brand-card__text { flex: 1; }
 .brand-card h3 {
   font-family: var(--font-display);
   font-weight: 800;
@@ -618,8 +645,23 @@ dialog.access-dialog :focus-visible,
   letter-spacing: .06em;
   text-transform: uppercase;
 }
-.brand-card__action { flex: none; }
-.brand-card--wide .brand-card__action { align-self: flex-end; }
+.brand-card__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: none;
+}
+.brand-card--wide .brand-card__action { align-self: flex-end; align-items: flex-end; }
+.brand-card__meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.2;
+}
 
 /* ---------- About / timeline ---------- */
 .about-grid {
@@ -1044,15 +1086,6 @@ dialog.access-dialog::backdrop { background: rgba(31,33,34,.62); }
   font-weight: 600;
   line-height: 1.55;
 }
-.catalog-brand {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.6rem;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.catalog-desc { margin-top: 10px; }
-.catalog-dialog .brand-tags { margin-top: 16px; }
 .dialog-body .field + .field { margin-top: 16px; }
 .dialog-body .btn { margin-top: 22px; }
 .dialog-foot {
@@ -1111,7 +1144,7 @@ dialog.access-dialog::backdrop { background: rgba(31,33,34,.62); }
   .about-grid, .news-grid, .contact-grid { grid-template-columns: 1fr; }
   .about-media { max-width: 640px; }
   .brand-card--wide .brand-card__body { flex-direction: column; align-items: flex-start; }
-  .brand-card--wide .brand-card__action { align-self: stretch; }
+  .brand-card--wide .brand-card__action { align-self: stretch; align-items: flex-start; }
   .brand-card--wide .brand-card__action .btn { width: 100%; }
 }
 
@@ -1177,6 +1210,8 @@ dialog.access-dialog::backdrop { background: rgba(31,33,34,.62); }
   }
   .map-card__body { padding: 16px; }
   .contact-chip { padding: 12px; gap: 10px; }
+  .brand-card__action { align-items: stretch; }
+  .brand-card__action .btn { width: 100%; padding-inline: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
