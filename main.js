@@ -160,6 +160,44 @@
     });
   }
 
+  /* ---------- Lightbox fotografía institucional ---------- */
+  var photoLightbox = document.getElementById("photo-lightbox");
+  var lightboxViewport = document.getElementById("lightbox-viewport");
+  var lightboxImg = document.getElementById("lightbox-img");
+  var lightboxModal = createDialogController(photoLightbox, "[data-close-lightbox]");
+
+  if (lightboxModal && photoLightbox) {
+    function centerLightboxViewport() {
+      if (!lightboxViewport) return;
+      var maxScroll = lightboxViewport.scrollWidth - lightboxViewport.clientWidth;
+      lightboxViewport.scrollLeft = maxScroll > 0 ? Math.round(maxScroll / 2) : 0;
+    }
+
+    photoLightbox.addEventListener("click", function (event) {
+      if (event.target === photoLightbox) lightboxModal.close();
+    });
+
+    document.querySelectorAll("[data-open-lightbox]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        lightboxModal.open(btn);
+        requestAnimationFrame(centerLightboxViewport);
+        if (lightboxImg && !lightboxImg.complete) {
+          lightboxImg.addEventListener("load", centerLightboxViewport, { once: true });
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-close-lightbox]").forEach(function (btn) {
+      btn.addEventListener("click", function () { lightboxModal.close(); });
+    });
+
+    window.addEventListener("orientationchange", function () {
+      if (photoLightbox.open) {
+        setTimeout(centerLightboxViewport, 120);
+      }
+    });
+  }
+
   /* ---------- Solicitud de lista de precios mayorista ---------- */
   document.querySelectorAll("[data-request-pricelist]").forEach(function (link) {
     link.addEventListener("click", function (event) {
